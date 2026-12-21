@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+backups/
+supabase/.temp/
+supabase/.branches/
+.env.deploy
+# photos and video of real people stay on this computer
+seed-assets/*.png
+seed-assets/*.mp4

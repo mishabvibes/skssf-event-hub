@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { listEvents } from '../lib/server';
+import { formatDate } from '../lib/format';
+import { mediaUrl } from '../lib/storage';
+const events = await listEvents();
+---
+<Base title="SKSSF Event Hub">
+  <header class="home-head"><h1>SKSSF Event Hub</h1><p>ഓരോ പരിപാടിയും, ഒരിടത്ത്</p></header>
+  <main class="wrap">
+    {events.length === 0 && <p class="empty">പരിപാടികൾ ഉടൻ വരും.</p>}
+    {events.map((e) => (
+      <a class="card event-link" href={`/e/${e.slug}`}>
+        {e.cover && <img src={mediaUrl(e.cover.thumb ?? e.cover.path)} alt="" loading="lazy" />}
+        <div>
+          {e.is_live && <span class="live-dot">LIVE</span>}
+          <h2>{e.title}</h2>
+          <p>{formatDate(e.starts_at)}</p>
+          <p>{e.venue}</p>
+        </div>
+      </a>
+    ))}
+  </main>
+</Base>

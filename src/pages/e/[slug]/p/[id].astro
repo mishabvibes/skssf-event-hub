@@ -1,0 +1,27 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PostCard from '../../../../components/PostCard.astro';
+import { loadEvent } from '../../../../lib/server';
+import { youtubeId, youtubeThumb } from '../../../../lib/links';
+import { mediaUrl } from '../../../../lib/storage';
+
+const data = await loadEvent(Astro.params.slug!);
+const post = data?.posts.find((p) => p.id === Astro.params.id);
+if (!data || !post) return new Response('Not found', { status: 404 });
+const { event, counts } = data;
+const first = post.media[0];
+const video = youtubeId(post.url ?? post.items[0]?.url);
+const picture = first?.og ?? (first?.kind === 'image' ? first.path : first?.thumb);
+const image = picture ? mediaUrl(picture)
+  : video ? youtubeThumb(video)
+  : event.cover ? mediaUrl(event.cover.og ?? event.cover.path) : undefined;
+---
+<Base title={[post.title ?? post.speaker, event.title].filter(Boolean).join(' · ')} description={post.body?.slice(0, 160) || event.title}
+  image={image} theme={event.theme_color} accent={event.accent_color}>
+  <main class="wrap">
+    <a class="back dark" href={`/e/${event.slug}`}>‹ {event.title}</a>
+    <PostCard post={post} slug={event.slug} counts={counts[post.id]} eager />
+    <a class="button wide" href={`/e/${event.slug}`}>പരിപാടിയിലെ എല്ലാം കാണുക</a>
+  </main>
+  <script>import '../../../../scripts/public';</script>
+</Base>

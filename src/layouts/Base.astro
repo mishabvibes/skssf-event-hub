@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/anek-malayalam';
+import '../styles/global.css';
+interface Props { title: string; description?: string; image?: string; theme?: string; accent?: string; noindex?: boolean }
+const { title, description = 'SKSSF പരിപാടികളുടെ ഫോട്ടോ, വീഡിയോ, പ്രഭാഷണങ്ങൾ', image, theme = '#0a4c9d', accent = '#ffe600', noindex } = Astro.props;
+---
+<!doctype html>
+<html lang="ml" style={`--theme:${theme};--accent:${accent}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url.href} />
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={theme} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

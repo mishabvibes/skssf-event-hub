@@ -1,0 +1,74 @@
+---
+import Embed from './Embed.astro';
+import { safeUrl, youtubeId, youtubeThumb } from '../lib/links';
+import { mediaUrl } from '../lib/storage';
+import { REACTIONS, TABS, type Post, type ReactionKind } from '../lib/types';
+interface Props { post: Post; slug: string; counts?: Partial<Record<ReactionKind, number>>; eager?: boolean }
+const { post, slug, counts = {}, eager } = Astro.props;
+const images = post.media.filter((m) => m.kind === 'image');
+const videos = post.media.filter((m) => m.kind === 'video');
+const tabs = TABS.filter((t) => !t.types || t.types.includes(post.type)).map((t) => t.id).join(' ');
+const shown = images.slice(0, 5);
+---
+<article class:list={['card', post.type]} data-tabs={tabs} data-post={post.id} id={`p-${post.id}`}>
+  {post.pinned && <p class="pin">📌 പ്രധാനം</p>}
+  {post.title && <h2>{post.title}</h2>}
+
+  {post.type === 'quote' && post.body && (
+    <blockquote>
+      <p>{post.body}</p>
+      {post.speaker && <footer>— {post.speaker}</footer>}
+    </blockquote>
+  )}
+
+  {images.length > 0 && (
+    <div class:list={['gallery', `n${Math.min(images.length, 5)}`, { whole: post.type !== 'album' || images.length === 1 }]}>
+      {images.map((m, i) => (
+        <a href={mediaUrl(m.path)} data-pswp-width={m.w} data-pswp-height={m.h} class:list={{ hidden: i >= shown.length }}>
+          {i < shown.length && (
+            <img src={mediaUrl(images.length > 1 ? (m.thumb ?? m.path) : m.path)} width={m.w} height={m.h}
+              alt={post.title ?? 'പരിപാടിയുടെ ചിത്രം'} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          )}
+          {i === 4 && images.length > 5 && <span class="more">+{images.length - 5}</span>}
+        </a>
+      ))}
+    </div>
+  )}
+
+  {videos.map((v) => (
+    <video class="video" src={mediaUrl(v.path)} poster={v.thumb ? mediaUrl(v.thumb) : undefined} controls playsinline preload="none" />
+  ))}
+
+  {['youtube', 'video', 'quote', 'link'].includes(post.type) && <Embed url={post.url} title={post.title} />}
+
+  {post.type === 'speeches' && (
+    <ul class="speeches">
+      {post.items.map((s) => {
+        const id = youtubeId(s.url);
+        const href = safeUrl(s.url);
+        return href && (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer" data-video={id}>
+              {id ? <img src={youtubeThumb(id)} alt="" width="120" height="68" loading="lazy" /> : <span class="noimg">▶</span>}
+              <span>{s.name}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+
+  {post.body && post.type !== 'quote' && <p class="body">{post.body}</p>}
+
+  <div class="actions">
+    {REACTIONS.map((r) => (
+      <button type="button" class="react" data-kind={r.kind} aria-pressed="false" aria-label={r.label}>
+        <span aria-hidden="true">{r.emoji}</span> <b>{counts[r.kind] || ''}</b>
+      </button>
+    ))}
+    {images.length === 1 && post.type === 'poster' && (
+      <a class="download" href={`${mediaUrl(images[0].path)}?download`}>⬇ <span class="sr">ഡൗൺലോഡ്</span></a>
+    )}
+    <button type="button" class="share" data-url={`/e/${slug}/p/${post.id}`} data-title={post.title ?? post.speaker ?? ''}>↗ ഷെയർ</button>
+  </div>
+</article>
