@@ -7,7 +7,9 @@ const { src, poster, label } = Astro.props;
 <div class="player" role="group" aria-label={label}>
   <video class="video" src={src} poster={poster} controls playsinline preload="none" />
   <div class="player-ui" hidden>
-    <button type="button" class="player-big" data-act="play" aria-label="Play"><Play size={30} fill="currentColor" /></button>
+    <button type="button" class="player-big" data-act="play" aria-label="Play">
+      <Play className="off" size={30} fill="currentColor" /><Pause className="on" size={30} fill="currentColor" />
+    </button>
     <span class="player-wait" aria-hidden="true"></span>
     <p class="player-error" role="alert"></p>
     <div class="player-bar">
