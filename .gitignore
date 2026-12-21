@@ -13,4 +13,3 @@ supabase/.branches/
 seed-assets/*.png
 seed-assets/*.mp4
 .vercel
-.env*

@@ -1,0 +1,10 @@
+# The Vercel CLI uploads the folder, so keys and private files must be listed here.
+.env
+.env.*
+backups
+seed-assets
+supabase
+node_modules
+dist
+.astro
+.vercel
