@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, CalendarDays, MapPin, Search } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 import Base from '../layouts/Base.astro';
 import { listEvents } from '../lib/server';
 import { formatDate, formatTime } from '../lib/format';
@@ -12,6 +13,7 @@ const [latest, ...older] = events;
     <header class="appbar">
       <img src="/icon.svg" alt="" width="44" height="44" class="logo" />
       <div><strong>Event Hub</strong><span>SKSSF State Committee</span></div>
+      <ThemeToggle />
     </header>
 
     <h1 class="display">Every event,<br /><em>in one place.</em></h1>

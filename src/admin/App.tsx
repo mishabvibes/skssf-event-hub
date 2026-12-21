@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { CalendarDays, ExternalLink, LayoutDashboard, LogOut, Plus } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
 import { captchaToken } from '../lib/captcha';
 import type { EventRow, Post } from '../lib/types';
 import { check, db } from './api';
@@ -32,6 +33,7 @@ function Login() {
   }
   return (
     <div className="login">
+      <ThemeToggle />
       <div className="login-art">
         <img src="/icon.svg" alt="" width="56" height="56" />
         <h1>Manage every event<br />from one place.</h1>
@@ -105,6 +107,7 @@ function Panel() {
         </div>
         <nav className="pills" aria-label="Main">{links}</nav>
         <div className="tools">
+          <ThemeToggle />
           <a className="round" href="/" target="_blank" rel="noreferrer" aria-label="Open the public site"><ExternalLink size={18} /></a>
           <button type="button" className="round" aria-label="Sign out" onClick={() => db.auth.signOut()}><LogOut size={18} /></button>
         </div>

@@ -1,5 +1,6 @@
 ---
 import { ArrowLeft, CalendarDays, Images, LayoutGrid, MapPin, Mic, Share2, Sparkles, SquarePlay } from 'lucide-react';
+import ThemeToggle from '../../../components/ThemeToggle';
 import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Embed from '../../../components/Embed.astro';
@@ -26,7 +27,10 @@ const cover = event.cover;
       <div class="hero-bar">
         <a class="round" href="/" aria-label="All events"><ArrowLeft size={20} /></a>
         <span>Event</span>
+        <div class="hero-tools">
+        <ThemeToggle />
         <button type="button" class="round share" data-url={`/e/${event.slug}`} data-title={event.title} aria-label="Share this event"><Share2 size={18} /></button>
+        </div>
       </div>
       {cover && (
         <div class="gallery whole hero-cover">

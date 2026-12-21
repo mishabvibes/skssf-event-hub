@@ -2,7 +2,14 @@
   --bg: #f3f2fa; --surface: #fff; --soft: #f0eefb; --ink: #17162b; --muted: #6f6d85; --line: #e6e4f1;
   --primary: #5a45e6; --dark: #1b1a31; --theme: #0a4c9d; --accent: #ffe600; --radius: 24px; --shadow: 0 10px 30px #2a246014;
   --font: 'Outfit Variable', 'Anek Malayalam Variable', system-ui, sans-serif;
+  --primary-text: var(--primary); --theme-text: var(--theme); color-scheme: light;
 }
+:root[data-theme='dark'] {
+  --bg: #0f0e1a; --surface: #1a1929; --soft: #27253d; --ink: #f1f0fa; --muted: #a5a3bd; --line: #312f49;
+  --dark: #2a2845; --shadow: 0 10px 30px #0006; --primary-text: #a99bff; color-scheme: dark;
+}
+/* Event colours are often deep blues, so lighten them where they are used as text on dark cards. */
+:root[data-theme='dark'] body { --theme-text: color-mix(in srgb, var(--theme) 35%, #fff); }
 * { box-sizing: border-box; }
 [hidden], .hidden { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); -webkit-tap-highlight-color: transparent; }
@@ -36,7 +43,7 @@ button svg, a svg, p svg { flex: none; }
 .appbar span { font-size: .85rem; color: var(--muted); }
 .logo { border-radius: 14px; }
 .display { font-size: clamp(2.1rem, 8vw, 3.4rem); margin-block: .5rem; }
-.display em { font-style: normal; color: var(--primary); }
+.display em { font-style: normal; color: var(--primary-text); }
 .search { display: flex; align-items: center; gap: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 1rem; max-width: 420px; }
 .search input { border: 0; background: none; min-height: 48px; width: 100%; outline: 0; }
 .search:focus-within { outline: 3px solid var(--primary); }
@@ -73,8 +80,8 @@ button svg, a svg, p svg { flex: none; }
 /* Posts */
 .pin { color: var(--muted); }
 .body { white-space: pre-line; }
-blockquote { margin: 0; background: color-mix(in srgb, var(--theme) 8%, #fff); border-radius: 18px; padding: 1rem; font-size: 1.1rem; white-space: pre-line; }
-blockquote footer { margin-top: .5rem; font-weight: 700; color: var(--theme); }
+blockquote { margin: 0; background: color-mix(in srgb, var(--theme) 12%, var(--surface)); border-radius: 18px; padding: 1rem; font-size: 1.1rem; white-space: pre-line; }
+blockquote footer { margin-top: .5rem; font-weight: 700; color: var(--theme-text); }
 .gallery { display: grid; gap: 4px; border-radius: 18px; overflow: hidden; grid-template-columns: repeat(6, 1fr); }
 .gallery a { position: relative; grid-column: span 2; aspect-ratio: 1; }
 .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -98,9 +105,14 @@ lite-youtube { border-radius: 18px; max-width: 100%; }
 .actions { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
 .react { min-width: 52px; padding-inline: .6rem; background: var(--bg); border-color: transparent; }
 .react b:empty { display: none; }
-.react[aria-pressed='true'] { background: color-mix(in srgb, var(--theme) 14%, #fff); border-color: var(--theme); }
+.react[aria-pressed='true'] { background: color-mix(in srgb, var(--theme) 22%, var(--surface)); border-color: var(--theme-text); }
 .actions .share { margin-left: auto; }
 .toast { position: fixed; inset: auto 1rem 5.5rem; margin-inline: auto; width: fit-content; max-width: calc(100% - 2rem); background: var(--dark); color: #fff; padding: .7rem 1.1rem; border-radius: 16px; z-index: 20; text-align: center; }
+.theme-toggle .sun, :root[data-theme='dark'] .theme-toggle .moon { display: none; }
+:root[data-theme='dark'] .theme-toggle .sun { display: block; }
+.appbar .theme-toggle { margin-left: auto; }
+.hero-tools { display: flex; gap: .4rem; }
+.hero-bar > span { margin-left: 2.9rem; }
 .captcha-box { position: fixed; inset: auto 1rem 1rem auto; z-index: 30; }
 
 @media (min-width: 720px) {

@@ -11,7 +11,7 @@ const videos = post.media.filter((m) => m.kind === 'video');
 const tabs = TABS.filter((t) => !t.types || t.types.includes(post.type)).map((t) => t.id).join(' ');
 const shown = images.slice(0, 5);
 ---
-<article class:list={['card', post.type]} data-tabs={tabs} data-post={post.id} id={`p-${post.id}`}>
+<article class:list={['card', `type-${post.type}`]} data-tabs={tabs} data-post={post.id} id={`p-${post.id}`}>
   {post.pinned && <p class="chip pin"><Pin size={13} /> Pinned</p>}
   {post.title && <h2>{post.title}</h2>}
 
