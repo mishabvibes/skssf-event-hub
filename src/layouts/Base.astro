@@ -45,6 +45,21 @@ const { title, description = 'Photos, videos and speeches from SKSSF events', im
         });
       })();
     </script>
+    <script is:inline>
+      // An older copy of this page can ask for scripts that a newer deploy has removed. Load the new page, once.
+      (() => {
+        const refresh = () => {
+          try {
+            if (!navigator.onLine || Date.now() - Number(sessionStorage.getItem('hub-refresh')) < 60000) return;
+            sessionStorage.setItem('hub-refresh', String(Date.now()));
+          } catch { return; }
+          location.reload();
+        };
+        addEventListener('error', (e) => { if (e.target instanceof HTMLScriptElement && e.target.src.includes('/_astro/')) refresh(); }, true);
+        // Not in the admin panel, where a refresh could lose a half-written post.
+        if (!location.pathname.startsWith('/admin')) addEventListener('vite:preloadError', refresh);
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Event Hub" />

@@ -8,5 +8,8 @@ export default defineConfig({
   adapter: vercel(),
   cache: { provider: cacheVercel() },
   integrations: [react()],
+  // Each deploy deletes the previous CSS files, and phones often reopen an older copy of a page.
+  // With the styles inside the page, that copy still looks right.
+  build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 });

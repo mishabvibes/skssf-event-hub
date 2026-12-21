@@ -1,6 +1,6 @@
 // Lets the installed app open without internet. Pages always come from the network first, so nobody sees
 // old content while online. The admin panel, photos, videos and Supabase requests are never handled here.
-const PAGES = 'pages-v1';
+const PAGES = 'pages-v2';
 const FILES = 'files-v1';
 const OFFLINE = '/offline.html';
 
