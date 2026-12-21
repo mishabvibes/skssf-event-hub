@@ -70,7 +70,7 @@ button svg, a svg, p svg { flex: none; }
 .hero-cover img { border-radius: 20px; max-height: 68vh; width: auto; margin: 0 auto; }
 .hero .button.solid { background: #fff; color: var(--dark); border-color: #fff; margin-top: .5rem; }
 .countdown { background: #ffffff1c; border-radius: 16px; padding: .6rem 1rem; font-weight: 600; color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
-.feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: .9rem .75rem 6.5rem; align-content: start; scroll-margin-top: 1rem; }
+.feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: .9rem .75rem 6.5rem; align-content: start; scroll-margin-top: 1rem; min-height: 100dvh; } /* tall enough that a short section can still scroll to the top */
 .tabbar { position: fixed; z-index: 10; left: 50%; translate: -50% 0; bottom: calc(.75rem + env(safe-area-inset-bottom)); display: flex; gap: .2rem; padding: .35rem; background: #1b1a31ee; backdrop-filter: blur(14px); border-radius: 999px; box-shadow: 0 12px 30px #0005; max-width: calc(100vw - 1rem); }
 .tabbar button { background: none; border: 0; color: #fff; min-width: 48px; padding: 0 .75rem; }
 .tabbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -165,7 +165,7 @@ lite-youtube { border-radius: 18px; max-width: 100%; }
   .event-layout { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; align-items: start; }
   .hero { position: sticky; top: 1.5rem; border-radius: 32px; max-height: calc(100vh - 3rem); overflow-y: auto; }
   .hero-cover img { max-height: 48vh; }
-  .feed { padding: 0 0 2rem; max-width: 640px; width: 100%; }
+  .feed { padding: 0 0 2rem; max-width: 640px; width: 100%; min-height: 0; }
   .tabbar { position: sticky; top: 1rem; bottom: auto; left: auto; translate: none; justify-self: start; max-width: 100%; }
   .tabbar button span { position: static; width: auto; height: auto; clip: auto; }
 }

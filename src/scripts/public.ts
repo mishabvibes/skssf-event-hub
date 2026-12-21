@@ -26,7 +26,7 @@ const tabButtons = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
 function showTab(id: string) {
   if (![...tabButtons].some((b) => b.dataset.tab === id)) id = 'feed';
   tabButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === id)));
-  document.querySelectorAll<HTMLElement>('article[data-tabs]').forEach((card) => {
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((card) => {
     card.hidden = !card.dataset.tabs!.split(' ').includes(id);
   });
 }
@@ -34,8 +34,12 @@ tabButtons.forEach((b) =>
   b.addEventListener('click', () => {
     history.replaceState(null, '', `#${b.dataset.tab}`);
     showTab(b.dataset.tab!);
+    // Bring the new section to the top, also from the event header on phones, where it is below the screen.
+    // On wide screens the feed already sits at the top beside the header, so nothing moves.
     const feed = document.querySelector('.feed')!;
-    if (feed.getBoundingClientRect().top < 0) feed.scrollIntoView({ behavior: 'smooth' });
+    const { top } = feed.getBoundingClientRect();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (top < 0 || top > 100) feed.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }),
 );
 if (tabButtons.length) showTab(location.hash.slice(1));

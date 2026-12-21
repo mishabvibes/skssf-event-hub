@@ -60,13 +60,13 @@ const cover = event.cover;
         </nav>
       )}
       {event.is_live && event.live_url && (
-        <section class="card">
+        <section class="card" data-tabs="feed videos">
           <h2><span class="chip live">● LIVE</span> Watch now</h2>
           <Embed url={event.live_url} title={event.title} />
         </section>
       )}
       {!event.is_live && event.full_video_url && (
-        <section class="card">
+        <section class="card" data-tabs="feed videos">
           <h2>Full video</h2>
           <Embed url={event.full_video_url} title={event.title} />
         </section>
