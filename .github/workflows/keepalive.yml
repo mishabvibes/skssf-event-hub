@@ -1,16 +1,26 @@
-# A free Supabase project pauses after about a week without use. This sends one small request twice a week.
-# Add SUPABASE_URL and SUPABASE_KEY (the publishable key) under repo Settings > Secrets > Actions.
+# Once a day: reads how full the free plan is and warns on Telegram at 70%.
+# The same request keeps the free Supabase project awake; it pauses after about a week without use.
+# Repo Settings > Secrets > Actions: SUPABASE_URL, SUPABASE_KEY (the publishable key),
+# TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. "Run workflow" always sends a message, to test.
 name: keepalive
 on:
   schedule:
-    - cron: '0 3 * * 1,4'
+    - cron: '0 3 * * *'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  ping:
+  usage:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - run: |
-          curl -fsS "$URL/rest/v1/events?select=id&limit=1" -H "apikey: $KEY"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/usage-alert.mjs ${{ github.event_name == 'workflow_dispatch' && '--report' || '' }}
         env:
-          URL: ${{ secrets.SUPABASE_URL }}
-          KEY: ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

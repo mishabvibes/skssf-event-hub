@@ -2,8 +2,10 @@ import { ArrowUpRight, CalendarDays, FileStack, HardDrive, Heart, MapPin, Plus }
 import ReactionIcon from '../components/ReactionIcon';
 import { formatDate } from '../lib/format';
 import { mediaUrl } from '../lib/storage';
+import { LIMITS, size, type Usage } from '../lib/usage';
 import { REACTIONS, type EventRow, type Post, type ReactionKind } from '../lib/types';
 import { go } from './App';
+import { BackupCard, UsageCard } from './FreePlan';
 import { TYPE_NAMES, postLabel } from './PostForm';
 
 export interface Stats {
@@ -13,16 +15,13 @@ export interface Stats {
   daily: { day: string; total: number }[];
 }
 
-const FREE_BYTES = 1024 ** 3;
-const size = (bytes: number) => (bytes >= 1024 ** 2 * 100 ? `${(bytes / 1024 ** 3).toFixed(2)} GB` : `${(bytes / 1024 ** 2).toFixed(1)} MB`);
+interface Props { events: EventRow[]; posts: Post[]; stats: Stats | null; usage: Usage | null; onNew: () => void }
 
-interface Props { events: EventRow[]; posts: Post[]; stats: Stats | null; onNew: () => void }
-
-export default function Dashboard({ events, posts, stats, onNew }: Props) {
+export default function Dashboard({ events, posts, stats, usage, onNew }: Props) {
   const reactions = Object.values(stats?.by_kind ?? {}).reduce((a, b) => a + b, 0);
   const drafts = posts.filter((p) => !p.published).length;
   const used = stats?.storage_bytes ?? 0;
-  const percent = Math.min(100, (used / FREE_BYTES) * 100);
+  const percent = Math.min(100, (used / LIMITS.storage) * 100);
   const daily = stats?.daily ?? [];
   const max = Math.max(1, ...daily.map((d) => d.total));
   const latest = events[0];
@@ -104,6 +103,9 @@ export default function Dashboard({ events, posts, stats, onNew }: Props) {
           ))}
           {!types.length && <p>Nothing added yet.</p>}
         </section>
+
+        <UsageCard usage={usage} />
+        <BackupCard />
       </div>
     </>
   );

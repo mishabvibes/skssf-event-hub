@@ -4,6 +4,7 @@ import { CalendarDays, ExternalLink, LayoutDashboard, LogOut, Plus } from 'lucid
 import ThemeToggle from '../components/ThemeToggle';
 import { captchaToken } from '../lib/captcha';
 import type { EventRow, Post } from '../lib/types';
+import type { Usage } from '../lib/usage';
 import { check, db } from './api';
 import Dashboard, { type Stats } from './Dashboard';
 import Events from './Events';
@@ -58,20 +59,23 @@ function Panel() {
   const [events, setEvents] = useState<EventRow[] | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [usage, setUsage] = useState<Usage | null>(null);
   const [creating, setCreating] = useState(false);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState('');
 
   const reload = useCallback(async () => {
     try {
-      const [e, p, s] = await Promise.all([
+      const [e, p, s, u] = await Promise.all([
         db.from('events').select('*').order('starts_at', { ascending: false }),
         db.from('posts').select('*').order('pinned', { ascending: false }).order('position').order('created_at'),
         db.rpc('admin_stats'),
+        db.rpc('usage'),
       ]);
       setEvents(check(e) as EventRow[]);
       setPosts(check(p) as Post[]);
       setStats(check(s) as Stats);
+      setUsage(u.data as Usage | null); // the card says so if this failed; the rest still works
       setError('');
     } catch (err) {
       setError((err as Error).message);
@@ -118,7 +122,7 @@ function Panel() {
         {!events ? <p className="empty">Loading…</p>
           : event ? <EventView key={event.id} event={event} posts={posts.filter((p) => p.event_id === event.id)} stats={stats} reload={reload} adding={adding} setAdding={setAdding} />
           : page === 'events' ? <Events events={events} posts={posts} onNew={() => setCreating(true)} />
-          : <Dashboard events={events} posts={posts} stats={stats} onNew={() => setCreating(true)} />}
+          : <Dashboard events={events} posts={posts} stats={stats} usage={usage} onNew={() => setCreating(true)} />}
       </main>
 
       <nav className="dock" aria-label="Main">

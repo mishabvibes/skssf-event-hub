@@ -10,7 +10,9 @@
     "test": "node --test tests/*.test.ts",
     "seed": "node scripts/seed.mjs",
     "add-admin": "node scripts/add-admin.mjs",
-    "backup": "node scripts/backup.mjs"
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "usage-alert": "node scripts/usage-alert.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -22,6 +24,7 @@
     "@fontsource-variable/outfit": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
     "astro": "^7.5.2",
+    "client-zip": "^2.6.0",
     "lite-youtube-embed": "^0.4.0",
     "lucide-react": "^1.94.0",
     "photoswipe": "^5.4.4",

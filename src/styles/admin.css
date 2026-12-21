@@ -24,6 +24,7 @@
 .error { color: #c0262d; font-weight: 600; margin: 0; }
 .chip.good { background: #dcf5e4; color: #12603a; }
 .chip.warn { background: #fff0cc; color: #7a4d00; }
+.chip.full { background: #fde2e4; color: #a01c24; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
@@ -39,6 +40,8 @@
 .icon.green { background: #dcf5e4; color: #12603a; }
 .meter { height: 8px; border-radius: 9px; background: var(--soft); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 9px; background: var(--primary); }
+.meter i.warn { background: #e09a00; }
+.meter i.full { background: #d5303a; }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 .bars { display: flex; align-items: stretch; gap: 4px; height: 190px; }
 .bars div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; font-size: .72rem; color: var(--muted); }
@@ -115,6 +118,7 @@ details.card summary { cursor: pointer; font-weight: 600; min-height: 28px; }
 :root[data-theme='dark'] .error { color: #ff8b91; }
 :root[data-theme='dark'] .chip.good { background: #143d28; color: #9ee6bb; }
 :root[data-theme='dark'] .chip.warn { background: #463305; color: #ffd978; }
+:root[data-theme='dark'] .chip.full { background: #55201f; color: #ffb3b0; }
 :root[data-theme='dark'] .icon.violet { background: #2d2758; color: #b9adff; }
 :root[data-theme='dark'] .icon.orange { background: #48260f; color: #ffb184; }
 :root[data-theme='dark'] .icon.pink { background: #481a30; color: #ff9cc5; }
