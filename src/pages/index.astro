@@ -4,11 +4,11 @@ import ThemeToggle from '../components/ThemeToggle';
 import Base from '../layouts/Base.astro';
 import { listEvents } from '../lib/server';
 import { formatDate, formatTime } from '../lib/format';
-import { mediaUrl } from '../lib/storage';
+import { mediaUrl, preview } from '../lib/storage';
 const events = await listEvents();
 const [latest, ...older] = events;
 ---
-<Base title="SKSSF Event Hub">
+<Base title={latest ? `${latest.title} · SKSSF Event Hub` : 'SKSSF Event Hub'} image={preview(latest?.cover)}>
   <div class="shell">
     <header class="appbar">
       <img src="/icon.svg" alt="" width="44" height="44" class="logo" />

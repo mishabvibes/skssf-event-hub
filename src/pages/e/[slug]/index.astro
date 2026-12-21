@@ -7,7 +7,7 @@ import Embed from '../../../components/Embed.astro';
 import { loadEvent } from '../../../lib/server';
 import { formatDate, formatTime } from '../../../lib/format';
 import { safeUrl } from '../../../lib/links';
-import { mediaUrl } from '../../../lib/storage';
+import { mediaUrl, preview } from '../../../lib/storage';
 import { TABS } from '../../../lib/types';
 
 const data = await loadEvent(Astro.params.slug!);
@@ -21,7 +21,7 @@ const cover = event.cover;
 ---
 <Base title={event.title} theme={event.theme_color} accent={event.accent_color}
   description={[formatDate(event.starts_at), event.venue].filter(Boolean).join(' · ')}
-  image={cover ? mediaUrl(cover.og ?? cover.path) : undefined}>
+  image={preview(cover)}>
   <div class="event-layout">
     <aside class="hero">
       <div class="hero-bar">
