@@ -1,11 +1,12 @@
 ---
+import '@fontsource-variable/outfit';
 import '@fontsource-variable/anek-malayalam';
 import '../styles/global.css';
 interface Props { title: string; description?: string; image?: string; theme?: string; accent?: string; noindex?: boolean }
-const { title, description = 'SKSSF പരിപാടികളുടെ ഫോട്ടോ, വീഡിയോ, പ്രഭാഷണങ്ങൾ', image, theme = '#0a4c9d', accent = '#ffe600', noindex } = Astro.props;
+const { title, description = 'Photos, videos and speeches from SKSSF events', image, theme, accent, noindex } = Astro.props;
 ---
 <!doctype html>
-<html lang="ml" style={`--theme:${theme};--accent:${accent}`}>
+<html lang="en" style={theme ? `--theme:${theme};--accent:${accent}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -18,9 +19,11 @@ const { title, description = 'SKSSF പരിപാടികളുടെ ഫോ�
     {image && <meta property="og:image" content={image} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={theme} />
+    <meta name="theme-color" content="#f3f2fa" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
   </head>
   <body>
     <slot />

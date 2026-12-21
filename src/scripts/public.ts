@@ -34,6 +34,8 @@ tabButtons.forEach((b) =>
   b.addEventListener('click', () => {
     history.replaceState(null, '', `#${b.dataset.tab}`);
     showTab(b.dataset.tab!);
+    const feed = document.querySelector('.feed')!;
+    if (feed.getBoundingClientRect().top < 0) feed.scrollIntoView({ behavior: 'smooth' });
   }),
 );
 if (tabButtons.length) showTab(location.hash.slice(1));
@@ -73,7 +75,7 @@ if (countdown) {
   const tick = () => {
     const left = Math.max(0, Math.floor((start - Date.now()) / 1000));
     const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, s = left % 60;
-    countdown.textContent = left ? `⏳ ${d} ദിവസം ${h} മണിക്കൂർ ${m} മിനിറ്റ് ${s} സെക്കൻഡ്` : 'പരിപാടി തുടങ്ങി';
+    countdown.textContent = left ? `Starts in ${d}d ${h}h ${m}m ${s}s` : 'The event has started';
   };
   tick();
   setInterval(tick, 1000);
@@ -144,7 +146,7 @@ document.querySelectorAll<HTMLButtonElement>('button.react').forEach((button) =>
         mark(b, before[i][0]);
         b.querySelector('b')!.textContent = before[i][1];
       });
-      toast('റിയാക്ഷൻ സേവ് ആയില്ല. അല്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.');
+      toast('Your reaction was not saved. Please try again in a moment.');
     } finally {
       delete article.dataset.busy;
     }

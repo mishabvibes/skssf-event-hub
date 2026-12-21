@@ -28,13 +28,13 @@ async function draw(source: CanvasImageSource, width: number, height: number, ma
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
-  if (!blob) throw new Error('ചിത്രം തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല');
+  if (!blob) throw new Error('Could not process the image');
   return { blob, w: canvas.width, h: canvas.height, ext: blob.type.split('/')[1].replace('jpeg', 'jpg') };
 }
 
 async function uploadImage(folder: string, file: File): Promise<Media> {
   const bitmap = await createImageBitmap(file).catch(() => {
-    throw new Error(`${file.name}: ഈ ചിത്രം തുറക്കാൻ കഴിഞ്ഞില്ല (JPG അല്ലെങ്കിൽ PNG ഉപയോഗിക്കുക)`);
+    throw new Error(`${file.name}: this image could not be opened. Use a JPG or PNG.`);
   });
   const make = (max: number, type: string, q: number) => draw(bitmap, bitmap.width, bitmap.height, max, type, q);
   const full = await make(1800, 'image/webp', 0.82);
@@ -71,8 +71,8 @@ function videoFrame(file: File) {
 
 async function uploadVideo(folder: string, file: File): Promise<Media> {
   const mb = file.size / 1024 / 1024;
-  if (mb > 50) throw new Error(`${file.name}: ${mb.toFixed(0)} MB. പരമാവധി 50 MB. YouTube-ൽ ഇട്ട് ലിങ്ക് ചേർക്കുക.`);
-  if (!['video/mp4', 'video/webm'].includes(file.type)) throw new Error('MP4 അല്ലെങ്കിൽ WebM വീഡിയോ മാത്രം');
+  if (mb > 50) throw new Error(`${file.name} is ${mb.toFixed(0)} MB. The limit is 50 MB. Upload it to YouTube and add the link.`);
+  if (!['video/mp4', 'video/webm'].includes(file.type)) throw new Error('Only MP4 or WebM videos are allowed');
   const frame = await videoFrame(file);
   const poster = frame ? await put(folder, frame.blob, frame.ext) : undefined;
   return { kind: 'video', path: await put(folder, file, file.type === 'video/webm' ? 'webm' : 'mp4'), thumb: poster, og: poster };

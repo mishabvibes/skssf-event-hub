@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft, CalendarDays, Images, LayoutGrid, MapPin, Mic, Share2, Sparkles, SquarePlay } from 'lucide-react';
 import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Embed from '../../../components/Embed.astro';
@@ -12,6 +13,7 @@ const data = await loadEvent(Astro.params.slug!);
 if (!data) return new Response('Not found', { status: 404 });
 const { event, posts, counts } = data;
 const tabs = TABS.filter((t) => !t.types || posts.some((p) => t.types!.includes(p.type)));
+const icons = { feed: LayoutGrid, speeches: Mic, photos: Images, videos: SquarePlay, posters: Sparkles };
 const upcoming = new Date(event.starts_at).getTime() > Date.now();
 const map = safeUrl(event.map_url);
 const cover = event.cover;
@@ -19,48 +21,55 @@ const cover = event.cover;
 <Base title={event.title} theme={event.theme_color} accent={event.accent_color}
   description={[formatDate(event.starts_at), event.venue].filter(Boolean).join(' · ')}
   image={cover ? mediaUrl(cover.og ?? cover.path) : undefined}>
-  <header class="hero">
-    <a class="back" href="/">‹ എല്ലാ പരിപാടികളും</a>
-    {cover && (
-      <div class="gallery whole hero-cover">
-        <a href={mediaUrl(cover.path)} data-pswp-width={cover.w} data-pswp-height={cover.h}>
-          <img src={mediaUrl(cover.path)} width={cover.w} height={cover.h} alt={event.title} fetchpriority="high" />
-        </a>
+  <div class="event-layout">
+    <aside class="hero">
+      <div class="hero-bar">
+        <a class="round" href="/" aria-label="All events"><ArrowLeft size={20} /></a>
+        <span>Event</span>
+        <button type="button" class="round share" data-url={`/e/${event.slug}`} data-title={event.title} aria-label="Share this event"><Share2 size={18} /></button>
       </div>
-    )}
-    <h1>{event.title}</h1>
-    {event.subtitle && <p class="subtitle">{event.subtitle}</p>}
-    <p class="meta">🗓️ {formatDate(event.starts_at)} · {formatTime(event.starts_at)}</p>
-    {event.venue && (
-      <p class="meta">📍 {map ? <a href={map} target="_blank" rel="noopener noreferrer">{event.venue}</a> : event.venue}</p>
-    )}
-    {upcoming && !event.is_live && <p class="countdown" data-start={event.starts_at} />}
-    <button type="button" class="share wide" data-url={`/e/${event.slug}`} data-title={event.title}>↗ ഈ പരിപാടി ഷെയർ ചെയ്യുക</button>
-  </header>
+      {cover && (
+        <div class="gallery whole hero-cover">
+          <a href={mediaUrl(cover.path)} data-pswp-width={cover.w} data-pswp-height={cover.h}>
+            <img src={mediaUrl(cover.path)} width={cover.w} height={cover.h} alt={event.title} fetchpriority="high" />
+          </a>
+        </div>
+      )}
+      <h1>{event.title}</h1>
+      {event.subtitle && <p class="subtitle">{event.subtitle}</p>}
+      <p class="meta"><CalendarDays size={17} /> {formatDate(event.starts_at)} · {formatTime(event.starts_at)}</p>
+      {event.venue && (
+        <p class="meta"><MapPin size={17} /> {map ? <a href={map} target="_blank" rel="noopener noreferrer">{event.venue}</a> : event.venue}</p>
+      )}
+      {upcoming && !event.is_live && <p class="countdown" data-start={event.starts_at} />}
+      <button type="button" class="button solid share" data-url={`/e/${event.slug}`} data-title={event.title}><Share2 size={18} /> Share this event</button>
+    </aside>
 
-  <main class="wrap">
-    {event.is_live && event.live_url && (
-      <section class="card">
-        <h2><span class="live-dot">LIVE</span> തത്സമയം</h2>
-        <Embed url={event.live_url} title={event.title} />
-      </section>
-    )}
-    {!event.is_live && event.full_video_url && (
-      <section class="card">
-        <h2>പൂർണ്ണ വീഡിയോ</h2>
-        <Embed url={event.full_video_url} title={event.title} />
-      </section>
-    )}
-
-    {tabs.length > 1 && (
-      <nav class="tabs" aria-label="വിഭാഗങ്ങൾ">
-        {tabs.map((t, i) => <button type="button" data-tab={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
-      </nav>
-    )}
-
-    {posts.length === 0 && <p class="empty">ഫോട്ടോകളും വീഡിയോകളും ഉടൻ വരും.</p>}
-    {posts.map((post, i) => <PostCard post={post} slug={event.slug} counts={counts[post.id]} eager={i === 0 && !cover} />)}
-  </main>
-  <footer class="foot">SKSSF State Committee</footer>
+    <main class="feed">
+      {tabs.length > 1 && (
+        <nav class="tabbar" aria-label="Sections">
+          {tabs.map((t, i) => {
+            const Icon = icons[t.id as keyof typeof icons];
+            return <button type="button" data-tab={t.id} aria-pressed={i === 0 ? 'true' : 'false'}><Icon size={20} /><span>{t.label}</span></button>;
+          })}
+        </nav>
+      )}
+      {event.is_live && event.live_url && (
+        <section class="card">
+          <h2><span class="chip live">● LIVE</span> Watch now</h2>
+          <Embed url={event.live_url} title={event.title} />
+        </section>
+      )}
+      {!event.is_live && event.full_video_url && (
+        <section class="card">
+          <h2>Full video</h2>
+          <Embed url={event.full_video_url} title={event.title} />
+        </section>
+      )}
+      {posts.length === 0 && <p class="empty">Photos and videos are coming soon.</p>}
+      {posts.map((post, i) => <PostCard post={post} slug={event.slug} counts={counts[post.id]} eager={i === 0 && !cover} />)}
+      <footer class="foot">SKSSF State Committee</footer>
+    </main>
+  </div>
   <script>import '../../../scripts/public';</script>
 </Base>

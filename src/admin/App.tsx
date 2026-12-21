@@ -1,10 +1,14 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
+import { CalendarDays, ExternalLink, LayoutDashboard, LogOut, Plus } from 'lucide-react';
 import { captchaToken } from '../lib/captcha';
-import type { EventRow } from '../lib/types';
+import type { EventRow, Post } from '../lib/types';
 import { check, db } from './api';
+import Dashboard, { type Stats } from './Dashboard';
+import Events from './Events';
 import EventForm from './EventForm';
-import Posts from './Posts';
+import EventView from './EventView';
+import { Sheet } from './ui';
 
 function Login() {
   const [error, setError] = useState('');
@@ -20,60 +24,110 @@ function Login() {
         password: String(form.get('password')),
         options: { captchaToken: await captchaToken() },
       });
-      if (error) setError('ഇമെയിൽ അല്ലെങ്കിൽ പാസ്‌വേഡ് തെറ്റാണ്');
+      if (error) setError('Wrong email or password.');
     } catch (err) {
       setError((err as Error).message);
     }
     setBusy(false);
   }
   return (
-    <form className="admin" onSubmit={submit}>
-      <h1>Admin ലോഗിൻ</h1>
-      <label>ഇമെയിൽ<input name="email" type="email" autoComplete="username" required /></label>
-      <label>പാസ്‌വേഡ്<input name="password" type="password" autoComplete="current-password" required /></label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button className="primary" disabled={busy}>ലോഗിൻ</button>
-    </form>
+    <div className="login">
+      <div className="login-art">
+        <img src="/icon.svg" alt="" width="56" height="56" />
+        <h1>Manage every event<br />from one place.</h1>
+        <p>Posters, photos, videos and speeches for SKSSF events.</p>
+      </div>
+      <form className="form" onSubmit={submit}>
+        <h2>Welcome back</h2>
+        <label>Email<input name="email" type="email" autoComplete="username" required /></label>
+        <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+      </form>
+    </div>
   );
 }
 
-function Dashboard() {
-  const [events, setEvents] = useState<EventRow[]>([]);
-  const [open, setOpen] = useState<EventRow | 'new' | null>(null);
+const readRoute = () => location.hash.slice(1);
+export const go = (route: string) => { location.hash = route; };
+
+function Panel() {
+  const [route, setRoute] = useState(readRoute);
+  const [events, setEvents] = useState<EventRow[] | null>(null);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [error, setError] = useState('');
 
-  async function load(selectId?: string) {
+  const reload = useCallback(async () => {
     try {
-      const rows = check(await db.from('events').select('*').order('starts_at', { ascending: false })) as EventRow[];
-      setEvents(rows);
-      if (selectId) setOpen(rows.find((r) => r.id === selectId) ?? null);
+      const [e, p, s] = await Promise.all([
+        db.from('events').select('*').order('starts_at', { ascending: false }),
+        db.from('posts').select('*').order('pinned', { ascending: false }).order('position').order('created_at'),
+        db.rpc('admin_stats'),
+      ]);
+      setEvents(check(e) as EventRow[]);
+      setPosts(check(p) as Post[]);
+      setStats(check(s) as Stats);
+      setError('');
     } catch (err) {
       setError((err as Error).message);
+      setEvents((current) => current ?? []);
     }
-  }
-  useEffect(() => { load(); }, []);
+  }, []);
 
-  if (open) {
-    const event = open === 'new' ? null : open;
-    return (
-      <div className="admin">
-        <button type="button" onClick={() => { setOpen(null); load(); }}>‹ എല്ലാ പരിപാടികളും</button>
-        <EventForm key={event?.id ?? 'new'} event={event} onSaved={(id) => load(id)} onDeleted={() => { setOpen(null); load(); }} />
-        {event && <Posts event={event} />}
-      </div>
-    );
-  }
+  useEffect(() => {
+    const changed = () => { setRoute(readRoute()); setAdding(false); window.scrollTo(0, 0); };
+    addEventListener('hashchange', changed);
+    reload();
+    return () => removeEventListener('hashchange', changed);
+  }, [reload]);
+
+  const event = route.startsWith('event/') ? events?.find((e) => e.id === route.slice(6)) : undefined;
+  const page = route === 'events' || route.startsWith('event/') ? 'events' : 'home';
+  const nav = [
+    { id: 'home', hash: '', label: 'Dashboard', Icon: LayoutDashboard },
+    { id: 'events', hash: 'events', label: 'Events', Icon: CalendarDays },
+  ];
+  const links = nav.map(({ id, hash, label, Icon }) => (
+    <button type="button" key={id} aria-current={page === id ? 'page' : undefined} onClick={() => go(hash)}>
+      <Icon size={19} /><span>{label}</span>
+    </button>
+  ));
+
   return (
-    <div className="admin">
-      <h1>പരിപാടികൾ</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button type="button" className="primary" onClick={() => setOpen('new')}>+ പുതിയ പരിപാടി</button>
-      {events.map((e) => (
-        <button type="button" key={e.id} onClick={() => setOpen(e)}>
-          {e.title} {!e.published && <span className="badge">draft</span>}
-        </button>
-      ))}
-      <button type="button" onClick={() => db.auth.signOut()}>ലോഗ് ഔട്ട്</button>
+    <div className="panel">
+      <header className="topbar">
+        <div className="brand">
+          <img src="/icon.svg" alt="" width="44" height="44" />
+          <div><strong>Event Hub</strong><span>SKSSF Admin</span></div>
+        </div>
+        <nav className="pills" aria-label="Main">{links}</nav>
+        <div className="tools">
+          <a className="round" href="/" target="_blank" rel="noreferrer" aria-label="Open the public site"><ExternalLink size={18} /></a>
+          <button type="button" className="round" aria-label="Sign out" onClick={() => db.auth.signOut()}><LogOut size={18} /></button>
+        </div>
+      </header>
+
+      <main>
+        {error && <p className="error" role="alert">{error}</p>}
+        {!events ? <p className="empty">Loading…</p>
+          : event ? <EventView key={event.id} event={event} posts={posts.filter((p) => p.event_id === event.id)} stats={stats} reload={reload} adding={adding} setAdding={setAdding} />
+          : page === 'events' ? <Events events={events} posts={posts} onNew={() => setCreating(true)} />
+          : <Dashboard events={events} posts={posts} stats={stats} onNew={() => setCreating(true)} />}
+      </main>
+
+      <nav className="dock" aria-label="Main">
+        {links}
+        <button type="button" className="fab" aria-label={event ? 'Add post' : 'New event'} onClick={() => (event ? setAdding(true) : setCreating(true))}><Plus size={22} /></button>
+      </nav>
+
+      {creating && (
+        <Sheet title="New event" onClose={() => setCreating(false)}>
+          <EventForm event={null} onSaved={async (id) => { await reload(); setCreating(false); go(`event/${id}`); }} />
+        </Sheet>
+      )}
     </div>
   );
 }
@@ -93,16 +147,16 @@ export default function App() {
     if (userId) db.rpc('is_admin').then(({ data }) => setIsAdmin(data === true));
   }, [userId]);
 
-  if (session === undefined) return <p className="empty">…</p>;
+  if (session === undefined) return <p className="empty">Loading…</p>;
   if (!session) return <Login />;
-  if (isAdmin === null) return <p className="empty">…</p>;
+  if (isAdmin === null) return <p className="empty">Loading…</p>;
   if (!isAdmin) {
     return (
-      <div className="admin">
-        <p className="error">ഈ അക്കൗണ്ടിന് admin അനുമതി ഇല്ല.</p>
-        <button type="button" onClick={() => db.auth.signOut()}>ലോഗ് ഔട്ട്</button>
+      <div className="empty">
+        <p className="error">This account does not have admin access.</p>
+        <button type="button" onClick={() => db.auth.signOut()}>Sign out</button>
       </div>
     );
   }
-  return <Dashboard />;
+  return <Panel />;
 }

@@ -2,9 +2,9 @@ export type PostType = 'poster' | 'album' | 'quote' | 'youtube' | 'video' | 'lin
 export type ReactionKind = 'heart' | 'like' | 'dua';
 
 export const REACTIONS: { kind: ReactionKind; emoji: string; label: string }[] = [
-  { kind: 'heart', emoji: '❤️', label: 'ഇഷ്ടം' },
-  { kind: 'like', emoji: '👍', label: 'ലൈക്ക്' },
-  { kind: 'dua', emoji: '🤲', label: 'ദുആ' },
+  { kind: 'heart', emoji: '❤️', label: 'Love' },
+  { kind: 'like', emoji: '👍', label: 'Like' },
+  { kind: 'dua', emoji: '🤲', label: 'Dua' },
 ];
 
 export interface Media {
@@ -51,9 +51,9 @@ export interface Post {
 }
 
 export const TABS: { id: string; label: string; types: PostType[] | null }[] = [
-  { id: 'feed', label: 'എല്ലാം', types: null },
-  { id: 'speeches', label: 'പ്രഭാഷണങ്ങൾ', types: ['speeches', 'quote'] },
-  { id: 'photos', label: 'ഫോട്ടോസ്', types: ['album'] },
-  { id: 'videos', label: 'വീഡിയോസ്', types: ['youtube', 'video', 'quote'] },
-  { id: 'posters', label: 'പോസ്റ്ററുകൾ', types: ['poster'] },
+  { id: 'feed', label: 'Feed', types: null },
+  { id: 'speeches', label: 'Speeches', types: ['speeches', 'quote'] },
+  { id: 'photos', label: 'Photos', types: ['album'] },
+  { id: 'videos', label: 'Videos', types: ['youtube', 'video', 'quote'] },
+  { id: 'posters', label: 'Posters', types: ['poster'] },
 ];

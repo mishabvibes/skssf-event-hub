@@ -3,7 +3,7 @@ import { embedFor } from '../lib/links';
 interface Props { url: string | null; title?: string | null }
 const { url, title } = Astro.props;
 const embed = embedFor(url);
-const label = title || 'വീഡിയോ';
+const label = title || 'Video';
 ---
 {embed?.kind === 'youtube' && <lite-youtube videoid={embed.id} playlabel={label} />}
 {embed?.kind === 'iframe' && <iframe class:list={['frame', { portrait: embed.portrait }]} src={embed.src} title={label} loading="lazy" allowfullscreen />}

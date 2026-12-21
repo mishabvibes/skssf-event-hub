@@ -20,10 +20,10 @@ export default function WhatsAppImport({ event, position, onDone }: { event: Eve
     setBusy(true);
     try {
       check(await db.from('posts').insert({
-        event_id: event.id, type: 'speeches', title: 'പ്രഭാഷണങ്ങൾ', items: speeches, position, published: false,
+        event_id: event.id, type: 'speeches', title: 'Speeches', items: speeches, position, published: false,
       }));
       read('');
-      setMessage('Draft ആയി ചേർത്തു ✓ താഴെ നോക്കി Publish ചെയ്യുക.');
+      setMessage('Added as a draft. Publish it from the list.');
       onDone();
     } catch (err) {
       setMessage((err as Error).message);
@@ -33,18 +33,19 @@ export default function WhatsAppImport({ event, position, onDone }: { event: Eve
 
   return (
     <details className="card">
-      <summary><strong>📋 WhatsApp message paste ചെയ്യുക</strong></summary>
-      <div className="admin">
+      <summary><strong>Import from WhatsApp</strong></summary>
+      <div className="form">
+        <p>Paste a forwarded message. Names and YouTube links are picked out for you.</p>
         <textarea rows={6} value={text} onChange={(e) => read(e.target.value)} aria-label="WhatsApp message" />
-        {parsed.fullVideo && <p>Full video: {parsed.fullVideo}<br /><small>മുകളിലെ ⚙️ settings-ൽ Full video ലിങ്കിൽ ചേർക്കുക.</small></p>}
-        {parsed.live && <p>Live: {parsed.live}<br /><small>⚙️ settings-ൽ Live ലിങ്കിൽ ചേർക്കുക.</small></p>}
-        {parsed.others.map((o) => <p key={o.url}>മറ്റ് ലിങ്ക്: {o.name} — {o.url}</p>)}
+        {parsed.fullVideo && <p>Full video: {parsed.fullVideo}<br /><small>Add it under Event settings → Full video link.</small></p>}
+        {parsed.live && <p>Live: {parsed.live}<br /><small>Add it under Event settings → Live link.</small></p>}
+        {parsed.others.map((o) => <p key={o.url}>Other link: {o.name} — {o.url}</p>)}
         {speeches.map((s, i) => (
           <label key={i}>{s.url}
             <input value={s.name} onChange={(e) => setSpeeches(speeches.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
           </label>
         ))}
-        {speeches.length > 0 && <button type="button" className="primary" disabled={busy} onClick={add}>{speeches.length} പ്രഭാഷണങ്ങൾ ചേർക്കുക</button>}
+        {speeches.length > 0 && <button type="button" className="primary" disabled={busy} onClick={add}>Add {speeches.length} speeches</button>}
         {message && <p role="status">{message}</p>}
       </div>
     </details>

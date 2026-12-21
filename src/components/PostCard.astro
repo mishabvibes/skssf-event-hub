@@ -1,4 +1,5 @@
 ---
+import { Download, Pin, Share2 } from 'lucide-react';
 import Embed from './Embed.astro';
 import { safeUrl, youtubeId, youtubeThumb } from '../lib/links';
 import { mediaUrl } from '../lib/storage';
@@ -11,7 +12,7 @@ const tabs = TABS.filter((t) => !t.types || t.types.includes(post.type)).map((t)
 const shown = images.slice(0, 5);
 ---
 <article class:list={['card', post.type]} data-tabs={tabs} data-post={post.id} id={`p-${post.id}`}>
-  {post.pinned && <p class="pin">📌 പ്രധാനം</p>}
+  {post.pinned && <p class="chip pin"><Pin size={13} /> Pinned</p>}
   {post.title && <h2>{post.title}</h2>}
 
   {post.type === 'quote' && post.body && (
@@ -27,7 +28,7 @@ const shown = images.slice(0, 5);
         <a href={mediaUrl(m.path)} data-pswp-width={m.w} data-pswp-height={m.h} class:list={{ hidden: i >= shown.length }}>
           {i < shown.length && (
             <img src={mediaUrl(images.length > 1 ? (m.thumb ?? m.path) : m.path)} width={m.w} height={m.h}
-              alt={post.title ?? 'പരിപാടിയുടെ ചിത്രം'} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              alt={post.title ?? 'Event photo'} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
           )}
           {i === 4 && images.length > 5 && <span class="more">+{images.length - 5}</span>}
         </a>
@@ -67,8 +68,8 @@ const shown = images.slice(0, 5);
       </button>
     ))}
     {images.length === 1 && post.type === 'poster' && (
-      <a class="download" href={`${mediaUrl(images[0].path)}?download`}>⬇ <span class="sr">ഡൗൺലോഡ്</span></a>
+      <a class="round download" href={`${mediaUrl(images[0].path)}?download`}><Download size={18} /><span class="sr">Download</span></a>
     )}
-    <button type="button" class="share" data-url={`/e/${slug}/p/${post.id}`} data-title={post.title ?? post.speaker ?? ''}>↗ ഷെയർ</button>
+    <button type="button" class="share" data-url={`/e/${slug}/p/${post.id}`} data-title={post.title ?? post.speaker ?? ''}><Share2 size={16} /> Share</button>
   </div>
 </article>

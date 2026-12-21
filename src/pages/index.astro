@@ -1,24 +1,59 @@
 ---
+import { ArrowUpRight, CalendarDays, MapPin, Search } from 'lucide-react';
 import Base from '../layouts/Base.astro';
 import { listEvents } from '../lib/server';
-import { formatDate } from '../lib/format';
+import { formatDate, formatTime } from '../lib/format';
 import { mediaUrl } from '../lib/storage';
 const events = await listEvents();
+const [latest, ...older] = events;
 ---
 <Base title="SKSSF Event Hub">
-  <header class="home-head"><h1>SKSSF Event Hub</h1><p>ഓരോ പരിപാടിയും, ഒരിടത്ത്</p></header>
-  <main class="wrap">
-    {events.length === 0 && <p class="empty">പരിപാടികൾ ഉടൻ വരും.</p>}
-    {events.map((e) => (
-      <a class="card event-link" href={`/e/${e.slug}`}>
-        {e.cover && <img src={mediaUrl(e.cover.thumb ?? e.cover.path)} alt="" loading="lazy" />}
-        <div>
-          {e.is_live && <span class="live-dot">LIVE</span>}
-          <h2>{e.title}</h2>
-          <p>{formatDate(e.starts_at)}</p>
-          <p>{e.venue}</p>
+  <div class="shell">
+    <header class="appbar">
+      <img src="/icon.svg" alt="" width="44" height="44" class="logo" />
+      <div><strong>Event Hub</strong><span>SKSSF State Committee</span></div>
+    </header>
+
+    <h1 class="display">Every event,<br /><em>in one place.</em></h1>
+
+    {events.length > 1 && (
+      <label class="search"><Search size={18} /><input id="search" type="search" placeholder="Search events or places" aria-label="Search events" /></label>
+    )}
+    {!latest && <p class="empty">Events are coming soon.</p>}
+
+    {latest && (
+      <a class="feature" href={`/e/${latest.slug}`} data-event={`${latest.title} ${latest.venue ?? ''}`.toLowerCase()} style={`--theme:${latest.theme_color};--accent:${latest.accent_color}`}>
+        {latest.cover && <img src={mediaUrl(latest.cover.path)} alt="" />}
+        <div class="feature-body">
+          <span class:list={['chip', latest.is_live ? 'live' : 'accent']}>{latest.is_live ? '● LIVE NOW' : 'Latest event'}</span>
+          <h2>{latest.title}</h2>
+          <p><CalendarDays size={15} /> {formatDate(latest.starts_at)} · {formatTime(latest.starts_at)}</p>
+          {latest.venue && <p><MapPin size={15} /> {latest.venue}</p>}
+          <span class="round"><ArrowUpRight size={22} /></span>
         </div>
       </a>
-    ))}
-  </main>
+    )}
+
+    {older.length > 0 && <h2 class="section">More events</h2>}
+    <div class="event-grid">
+      {older.map((e) => (
+        <a class="card event-link" href={`/e/${e.slug}`} data-event={`${e.title} ${e.venue ?? ''}`.toLowerCase()}>
+          {e.cover ? <img src={mediaUrl(e.cover.thumb ?? e.cover.path)} alt="" loading="lazy" /> : <span class="noimg"><CalendarDays /></span>}
+          <div>
+            {e.is_live && <span class="chip live">● LIVE</span>}
+            <h3>{e.title}</h3>
+            <p>{formatDate(e.starts_at)}</p>
+            <p>{e.venue}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#search');
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>('[data-event]').forEach((el) => (el.hidden = !el.dataset.event!.includes(q)));
+    });
+  </script>
 </Base>

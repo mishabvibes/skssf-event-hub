@@ -1,7 +1,7 @@
 const IST = 'Asia/Kolkata';
 
 export const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat('ml-IN', { timeZone: IST, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+  new Intl.DateTimeFormat('en-IN', { timeZone: IST, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 
 export const formatTime = (iso: string) =>
   new Intl.DateTimeFormat('en-IN', { timeZone: IST, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)).toUpperCase();

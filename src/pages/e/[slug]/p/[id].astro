@@ -1,4 +1,5 @@
 ---
+import { ArrowLeft } from 'lucide-react';
 import Base from '../../../../layouts/Base.astro';
 import PostCard from '../../../../components/PostCard.astro';
 import { loadEvent } from '../../../../lib/server';
@@ -18,10 +19,10 @@ const image = picture ? mediaUrl(picture)
 ---
 <Base title={[post.title ?? post.speaker, event.title].filter(Boolean).join(' · ')} description={post.body?.slice(0, 160) || event.title}
   image={image} theme={event.theme_color} accent={event.accent_color}>
-  <main class="wrap">
-    <a class="back dark" href={`/e/${event.slug}`}>‹ {event.title}</a>
+  <main class="shell narrow">
+    <div class="appbar"><a class="round" href={`/e/${event.slug}`} aria-label="Back to the event"><ArrowLeft size={20} /></a><div><strong>{event.title}</strong><span>Back to event</span></div></div>
     <PostCard post={post} slug={event.slug} counts={counts[post.id]} eager />
-    <a class="button wide" href={`/e/${event.slug}`}>പരിപാടിയിലെ എല്ലാം കാണുക</a>
+    <a class="button solid" href={`/e/${event.slug}`}>See everything from this event</a>
   </main>
   <script>import '../../../../scripts/public';</script>
 </Base>

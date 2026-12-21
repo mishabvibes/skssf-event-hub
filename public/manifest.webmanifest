@@ -3,7 +3,7 @@
   "short_name": "SKSSF Events",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eef1f6",
-  "theme_color": "#0a4c9d",
+  "background_color": "#f3f2fa",
+  "theme_color": "#f3f2fa",
   "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }]
 }
