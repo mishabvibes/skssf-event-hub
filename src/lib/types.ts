@@ -3,8 +3,8 @@ export type ReactionKind = 'heart' | 'like' | 'dua';
 
 export const REACTIONS: { kind: ReactionKind; label: string }[] = [
   { kind: 'heart', label: 'Love' },
-  { kind: 'like', label: 'MashaAllah' },
-  { kind: 'dua', label: 'Dua' },
+  { kind: 'like', label: 'Like' },
+  { kind: 'dua', label: 'Fire' },
 ];
 
 export interface Media {

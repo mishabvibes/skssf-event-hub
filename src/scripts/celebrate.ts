@@ -26,12 +26,12 @@ export function celebrate(button: HTMLElement) {
 
   const pop: Record<ReactionKind, Keyframe[]> = {
     heart: [{ scale: '1' }, { scale: '1.6' }, { scale: '.85' }, { scale: '1.3' }, { scale: '1' }], // heartbeat
-    like: [{ rotate: '0deg', scale: '1' }, { rotate: '200deg', scale: '1.7' }, { rotate: '360deg', scale: '1' }], // spin
-    dua: [{ rotate: '0deg' }, { rotate: '-35deg', scale: '1.5' }, { rotate: '20deg', scale: '1.4' }, { rotate: '0deg', scale: '1' }], // sway
+    like: [{ rotate: '0deg', scale: '1', translate: '0 0' }, { rotate: '18deg', scale: '.85', translate: '0 3px' }, { rotate: '-28deg', scale: '1.6', translate: '0 -10px' }, { rotate: '0deg', scale: '1', translate: '0 0' }], // thumbs up!
+    dua: [{ scale: '1 1' }, { scale: '1.25 1.7' }, { scale: '1.55 1.25' }, { scale: '1.2 1.6' }, { scale: '1 1' }], // flare
   };
   icon.animate(pop[kind], { duration: 650, easing: 'ease-out' });
 
-  const count = kind === 'like' ? 10 : 9;
+  const count = kind === 'dua' ? 12 : 9;
   for (let i = 0; i < count; i++) {
     const piece = icon.cloneNode(true) as SVGElement;
     piece.classList.add('burst', 'filled');
@@ -42,24 +42,33 @@ export function celebrate(button: HTMLElement) {
 
     let frames: Keyframe[];
     if (kind === 'like') {
-      // stars fly out in a circle
-      const angle = (i / count) * Math.PI * 2;
-      const reach = random(45, 80);
+      // thumbs pop up like a fountain, then drop
+      const drift = random(-85, 85);
+      const rise = random(70, 130);
       frames = [
-        { transform: 'translate(0,0) rotate(0) scale(.3)', opacity: 1 },
-        { transform: `translate(${Math.cos(angle) * reach}px,${Math.sin(angle) * reach}px) rotate(220deg) scale(1)`, opacity: 1, offset: 0.65 },
-        { transform: `translate(${Math.cos(angle) * reach * 1.2}px,${Math.sin(angle) * reach * 1.2 + 18}px) rotate(300deg) scale(.2)`, opacity: 0 },
+        { transform: 'translate(0,0) scale(.3)', opacity: 1 },
+        { transform: `translate(${drift * 0.6}px,${-rise}px) rotate(${drift / 3}deg) scale(1.1)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${drift}px,${-rise * 0.35}px) rotate(${drift}deg) scale(.6)`, opacity: 0 },
+      ];
+    } else if (kind === 'dua') {
+      // small flames lick upwards and burn out
+      const drift = random(-28, 28);
+      const rise = random(60, 150);
+      frames = [
+        { transform: 'translate(0,0) scale(.9)', opacity: 1 },
+        { transform: `translate(${drift}px,${-rise * 0.45}px) scale(1.15,1.35) rotate(${random(-14, 14)}deg)`, opacity: 0.95, offset: 0.4 },
+        { transform: `translate(${-drift * 0.4}px,${-rise}px) scale(.15)`, opacity: 0 },
       ];
     } else {
-      // hearts and crescents float upwards, swaying
+      // hearts float upwards, swaying
       const drift = random(-55, 55);
-      const rise = random(90, kind === 'dua' ? 200 : 160);
+      const rise = random(90, 160);
       frames = [
         { transform: 'translate(0,0) scale(.3)', opacity: 0 },
         { transform: `translate(${drift * 0.7}px,${-rise * 0.4}px) scale(1.1) rotate(${random(-25, 25)}deg)`, opacity: 1, offset: 0.3 },
-        { transform: `translate(${kind === 'dua' ? drift * 0.2 : drift}px,${-rise}px) scale(.8)`, opacity: 0 },
+        { transform: `translate(${drift}px,${-rise}px) scale(.8)`, opacity: 0 },
       ];
     }
-    spawn(piece, frames, { duration: random(700, kind === 'dua' ? 1400 : 1100), delay: kind === 'dua' ? i * 45 : random(0, 90), easing: 'cubic-bezier(.2,.7,.4,1)' });
+    spawn(piece, frames, { duration: random(700, 1100), delay: kind === 'dua' ? i * 35 : random(0, 90), easing: 'cubic-bezier(.2,.7,.4,1)' });
   }
 }

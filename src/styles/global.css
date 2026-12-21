@@ -103,22 +103,23 @@ lite-youtube { border-radius: 18px; max-width: 100%; }
 .speeches img, .speeches .noimg { width: 96px; height: 58px; object-fit: cover; border-radius: 12px; flex: none; }
 .speeches iframe { margin-top: .4rem; }
 .actions { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
-.react { min-width: 52px; padding-inline: .6rem; background: var(--bg); border-color: transparent; }
+.react { --tone: #f0366b; min-width: 52px; padding-inline: .7rem; background: var(--bg); border: 0; }
+.react[data-kind='like'] { --tone: #2f80ff; }
+.react[data-kind='dua'] { --tone: #ff6a1a; }
+.react[aria-pressed='true'] { background: color-mix(in srgb, var(--tone) 18%, var(--surface)); color: var(--tone); }
 .react b:empty { display: none; }
 .react:active { scale: .9; }
 .ri { flex: none; overflow: visible; }
 .ri-heart { color: #f0366b; }
-.ri-like { color: #f5a300; }
-.ri-dua { color: #12a594; }
+.ri-like { color: #2f80ff; }
+.ri-dua { color: #ff6a1a; }
 .ri .shape { fill: transparent; stroke: currentColor; transition: fill .2s; }
 .ri .shine { fill: none; stroke: currentColor; }
-.ri .spark { stroke-width: 1; fill: currentColor; }
 .ri.filled .shape, [aria-pressed='true'] .ri .shape { fill: currentColor; }
 .ri-heart.filled .shine, [aria-pressed='true'] .ri-heart .shine { stroke: #fff; }
-.ri-like.filled .shine, [aria-pressed='true'] .ri-like .shine { fill: #fff; stroke: #fff; }
+.ri-dua.filled .shine, [aria-pressed='true'] .ri-dua .shine { fill: #ffd23f; stroke: #ffd23f; }
 .burst { position: fixed; z-index: 30; pointer-events: none; opacity: 0; }
 .burst-ring { position: fixed; z-index: 29; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; }
-.react[aria-pressed='true'] { background: color-mix(in srgb, var(--theme) 22%, var(--surface)); border-color: var(--theme-text); }
 .actions .share { margin-left: auto; }
 .toast { position: fixed; inset: auto 1rem 5.5rem; margin-inline: auto; width: fit-content; max-width: calc(100% - 2rem); background: var(--dark); color: #fff; padding: .7rem 1.1rem; border-radius: 16px; z-index: 20; text-align: center; }
 .theme-toggle .sun, :root[data-theme='dark'] .theme-toggle .moon { display: none; }
