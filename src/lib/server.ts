@@ -7,6 +7,10 @@ const db = () =>
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+// Public pages are the same for every visitor, so Vercel keeps a copy: fresh for 10 seconds, then up
+// to 20 more while it fetches a new one. Set it only after the data has loaded, so errors are not kept.
+export const PAGE_CACHE = { maxAge: 10, swr: 20 };
+
 export async function listEvents(): Promise<EventRow[]> {
   const { data, error } = await db().from('events').select('*').order('starts_at', { ascending: false });
   if (error) throw new Error(error.message);

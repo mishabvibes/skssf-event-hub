@@ -105,10 +105,12 @@ async function restore() {
   const ids = [...document.querySelectorAll<HTMLElement>('article[data-post]')].map((a) => a.dataset.post!);
   if (!ids.length) return;
   const { data } = await (await client()).from('reactions').select('post_id, kind').in('post_id', ids);
-  // The server count already includes these, so only highlight them.
+  // The server count includes these (a cached page can be up to 30 seconds behind), so only highlight them.
   for (const row of data ?? []) {
     const button = card(row.post_id)?.querySelector<HTMLButtonElement>(`[data-kind="${row.kind}"]`);
-    if (button) mark(button, true);
+    if (!button) continue;
+    mark(button, true);
+    button.querySelector('b')!.textContent ||= '1';
   }
 }
 const restored = restore();

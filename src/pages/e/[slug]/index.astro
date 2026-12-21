@@ -4,7 +4,7 @@ import ThemeToggle from '../../../components/ThemeToggle';
 import Base from '../../../layouts/Base.astro';
 import PostCard from '../../../components/PostCard.astro';
 import Embed from '../../../components/Embed.astro';
-import { loadEvent } from '../../../lib/server';
+import { loadEvent, PAGE_CACHE } from '../../../lib/server';
 import { formatDate, formatTime } from '../../../lib/format';
 import { safeUrl } from '../../../lib/links';
 import { mediaUrl, preview } from '../../../lib/storage';
@@ -12,6 +12,7 @@ import { TABS } from '../../../lib/types';
 
 const data = await loadEvent(Astro.params.slug!);
 if (!data) return new Response('Not found', { status: 404 });
+Astro.cache.set(PAGE_CACHE);
 const { event, posts, counts } = data;
 const tabs = TABS.filter((t) => !t.types || posts.some((p) => t.types!.includes(p.type)));
 const icons = { feed: LayoutGrid, speeches: Mic, photos: Images, videos: SquarePlay, posters: Sparkles };

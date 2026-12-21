@@ -2,10 +2,11 @@
 import { ArrowUpRight, CalendarDays, MapPin, Search } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
 import Base from '../layouts/Base.astro';
-import { listEvents } from '../lib/server';
+import { listEvents, PAGE_CACHE } from '../lib/server';
 import { formatDate, formatTime } from '../lib/format';
 import { mediaUrl, preview } from '../lib/storage';
 const events = await listEvents();
+Astro.cache.set(PAGE_CACHE);
 const [latest, ...older] = events;
 ---
 <Base title={latest ? `${latest.title} · SKSSF Event Hub` : 'SKSSF Event Hub'} image={preview(latest?.cover)}>
