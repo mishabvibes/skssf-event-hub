@@ -1,0 +1,23 @@
+---
+import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+interface Props { src: string; poster?: string; label: string }
+const { src, poster, label } = Astro.props;
+---
+<!-- Without JavaScript this stays a normal video. src/scripts/player.ts swaps in the controls below. -->
+<div class="player" role="group" aria-label={label}>
+  <video class="video" src={src} poster={poster} controls playsinline preload="none" />
+  <div class="player-ui" hidden>
+    <button type="button" class="player-big" data-act="play" aria-label="Play"><Play size={30} fill="currentColor" /></button>
+    <span class="player-wait" aria-hidden="true"></span>
+    <p class="player-error" role="alert"></p>
+    <div class="player-bar">
+      <button type="button" data-act="play" aria-label="Play">
+        <Play className="off" size={20} fill="currentColor" /><Pause className="on" size={20} fill="currentColor" />
+      </button>
+      <input type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek" disabled />
+      <span class="player-time">0:00</span>
+      <button type="button" data-act="mute" aria-label="Mute"><Volume2 className="off" size={20} /><VolumeX className="on" size={20} /></button>
+      <button type="button" data-act="full" aria-label="Full screen"><Maximize className="off" size={20} /><Minimize className="on" size={20} /></button>
+    </div>
+  </div>
+</div>

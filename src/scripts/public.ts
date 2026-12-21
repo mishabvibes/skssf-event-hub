@@ -5,6 +5,7 @@ import 'photoswipe/style.css';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { captchaToken } from '../lib/captcha';
 import { celebrate } from './celebrate';
+import { watch } from './player';
 
 // Zoom and swipe for photos
 const lightbox = new PhotoSwipeLightbox({ gallery: '.gallery', children: 'a', pswpModule: () => import('photoswipe') });
@@ -26,9 +27,7 @@ function showTab(id: string) {
   if (![...tabButtons].some((b) => b.dataset.tab === id)) id = 'feed';
   tabButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === id)));
   document.querySelectorAll<HTMLElement>('article[data-tabs]').forEach((card) => {
-    const hide = !card.dataset.tabs!.split(' ').includes(id);
-    card.hidden = hide;
-    if (hide) card.querySelectorAll('video').forEach((v) => v.pause());
+    card.hidden = !card.dataset.tabs!.split(' ').includes(id);
   });
 }
 tabButtons.forEach((b) =>
@@ -47,12 +46,13 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((link) =>
     event.preventDefault();
     const frame = document.createElement('iframe');
     frame.className = 'frame';
-    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=1`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=1&enablejsapi=1`;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.allowFullscreen = true;
     frame.title = link.textContent?.trim() ?? 'video';
     link.closest('.speeches')!.querySelectorAll('iframe').forEach((f) => f.remove());
     link.after(frame);
+    watch(frame);
   }),
 );
 

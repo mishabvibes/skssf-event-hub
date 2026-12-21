@@ -9,3 +9,9 @@ export const formatTime = (iso: string) =>
 /** ISO time -> value for <input type="datetime-local">, always shown in India time. */
 export const toIstInput = (iso: string) => new Date(new Date(iso).getTime() + 5.5 * 3600_000).toISOString().slice(0, 16);
 export const fromIstInput = (value: string) => new Date(`${value}:00+05:30`).toISOString();
+
+/** 75 seconds becomes 1:15, and long videos become 1:02:05. */
+export function clock(seconds: number) {
+  const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s % 60).padStart(2, '0')}`;
+}

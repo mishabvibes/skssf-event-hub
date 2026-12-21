@@ -1,13 +1,14 @@
 ---
+import Player from './Player.astro';
 import { embedFor } from '../lib/links';
 interface Props { url: string | null; title?: string | null }
 const { url, title } = Astro.props;
 const embed = embedFor(url);
 const label = title || 'Video';
 ---
-{embed?.kind === 'youtube' && <lite-youtube videoid={embed.id} playlabel={label} />}
+{embed?.kind === 'youtube' && <lite-youtube videoid={embed.id} playlabel={label} params="enablejsapi=1" />}
 {embed?.kind === 'iframe' && <iframe class:list={['frame', { portrait: embed.portrait }]} src={embed.src} title={label} loading="lazy" allowfullscreen />}
-{embed?.kind === 'file' && <video class="video" src={embed.src} controls playsinline preload="metadata" />}
+{embed?.kind === 'file' && <Player src={embed.src} {label} />}
 {embed?.kind === 'link' && (
   <a class="linkcard" href={embed.href} target="_blank" rel="noopener noreferrer">
     <strong>{title || embed.host}</strong><span>{embed.host} ↗</span>

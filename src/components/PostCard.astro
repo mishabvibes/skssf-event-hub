@@ -2,6 +2,7 @@
 import { Download, Pin, Share2 } from 'lucide-react';
 import ReactionIcon from './ReactionIcon';
 import Embed from './Embed.astro';
+import Player from './Player.astro';
 import { safeUrl, youtubeId, youtubeThumb } from '../lib/links';
 import { mediaUrl } from '../lib/storage';
 import { REACTIONS, TABS, type Post, type ReactionKind } from '../lib/types';
@@ -38,7 +39,7 @@ const shown = images.slice(0, 5);
   )}
 
   {videos.map((v) => (
-    <video class="video" src={mediaUrl(v.path)} poster={v.thumb ? mediaUrl(v.thumb) : undefined} controls playsinline preload="none" />
+    <Player src={mediaUrl(v.path)} poster={v.thumb ? mediaUrl(v.thumb) : undefined} label={post.title ?? post.speaker ?? 'Video'} />
   ))}
 
   {['youtube', 'video', 'quote', 'link'].includes(post.type) && <Embed url={post.url} title={post.title} />}
@@ -71,6 +72,6 @@ const shown = images.slice(0, 5);
     {images.length === 1 && post.type === 'poster' && (
       <a class="round download" href={`${mediaUrl(images[0].path)}?download`}><Download size={18} /><span class="sr">Download</span></a>
     )}
-    <button type="button" class="share" data-url={`/e/${slug}/p/${post.id}`} data-title={post.title ?? post.speaker ?? ''}><Share2 size={16} /> Share</button>
+    <button type="button" class="round share" data-url={`/e/${slug}/p/${post.id}`} data-title={post.title ?? post.speaker ?? ''} aria-label="Share" title="Share"><Share2 size={18} /></button>
   </div>
 </article>
