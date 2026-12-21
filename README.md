@@ -33,6 +33,10 @@ npm test
 - There are no automatic backups. After each event, use **Download backup** on the admin dashboard or run `npm run backup`.
 - Images can later move to Cloudflare R2: upload and address code is in `src/admin/api.ts` and `src/lib/storage.ts`.
 
+## Logo and app icons
+
+The logo is in `src/assets/brand/`. After changing it, run `npm run icons` to remake the app icons and iPhone start screens in `public/`. `public/sw.js` lets the installed app open without internet.
+
 ## Usage alerts on Telegram
 
 Once a day GitHub checks how full the database and file storage are. At 70% or more, or if the database does not answer, a Telegram bot messages you. Monthly bandwidth is not included, because neither Supabase nor Vercel offers it to free accounts through an API. Supabase emails you about that one.

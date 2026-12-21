@@ -41,7 +41,6 @@ button svg, a svg, p svg { flex: none; }
 .appbar { display: flex; align-items: center; gap: .75rem; }
 .appbar div { display: grid; line-height: 1.25; min-width: 0; }
 .appbar span { font-size: .85rem; color: var(--muted); }
-.logo { border-radius: 14px; }
 .display { font-size: clamp(2.1rem, 8vw, 3.4rem); margin-block: .5rem; }
 .display em { font-style: normal; color: var(--primary-text); }
 .search { display: flex; align-items: center; gap: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 1rem; max-width: 420px; }

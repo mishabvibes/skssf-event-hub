@@ -2,6 +2,7 @@
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/anek-malayalam';
 import '../styles/global.css';
+import { SCREENS, splashFile } from '../lib/splash';
 interface Props { title: string; description?: string; image?: { url: string; width?: number; height?: number }; theme?: string; accent?: string; noindex?: boolean }
 const { title, description = 'Photos, videos and speeches from SKSSF events', image, theme, accent, noindex } = Astro.props;
 ---
@@ -44,12 +45,22 @@ const { title, description = 'Photos, videos and speeches from SKSSF events', im
         });
       })();
     </script>
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Event Hub" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {SCREENS.map(([w, h, ratio]) => (
+      <link rel="apple-touch-startup-image" href={splashFile(w, h, ratio)}
+        media={`(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: portrait)`} />
+    ))}
   </head>
   <body>
     <slot />
+    <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    </script>
   </body>
 </html>
