@@ -1,5 +1,6 @@
 ---
 import { Download, Pin, Share2 } from 'lucide-react';
+import ReactionIcon from './ReactionIcon';
 import Embed from './Embed.astro';
 import { safeUrl, youtubeId, youtubeThumb } from '../lib/links';
 import { mediaUrl } from '../lib/storage';
@@ -63,8 +64,8 @@ const shown = images.slice(0, 5);
 
   <div class="actions">
     {REACTIONS.map((r) => (
-      <button type="button" class="react" data-kind={r.kind} aria-pressed="false" aria-label={r.label}>
-        <span aria-hidden="true">{r.emoji}</span> <b>{counts[r.kind] || ''}</b>
+      <button type="button" class="react" data-kind={r.kind} aria-pressed="false" aria-label={r.label} title={r.label}>
+        <ReactionIcon kind={r.kind} /><b>{counts[r.kind] || ''}</b>
       </button>
     ))}
     {images.length === 1 && post.type === 'poster' && (

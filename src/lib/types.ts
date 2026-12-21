@@ -1,10 +1,10 @@
 export type PostType = 'poster' | 'album' | 'quote' | 'youtube' | 'video' | 'link' | 'text' | 'speeches';
 export type ReactionKind = 'heart' | 'like' | 'dua';
 
-export const REACTIONS: { kind: ReactionKind; emoji: string; label: string }[] = [
-  { kind: 'heart', emoji: '❤️', label: 'Love' },
-  { kind: 'like', emoji: '👍', label: 'Like' },
-  { kind: 'dua', emoji: '🤲', label: 'Dua' },
+export const REACTIONS: { kind: ReactionKind; label: string }[] = [
+  { kind: 'heart', label: 'Love' },
+  { kind: 'like', label: 'MashaAllah' },
+  { kind: 'dua', label: 'Dua' },
 ];
 
 export interface Media {

@@ -4,6 +4,7 @@ import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import 'photoswipe/style.css';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { captchaToken } from '../lib/captcha';
+import { celebrate } from './celebrate';
 
 // Zoom and swipe for photos
 const lightbox = new PhotoSwipeLightbox({ gallery: '.gallery', children: 'a', pswpModule: () => import('photoswipe') });
@@ -135,6 +136,7 @@ document.querySelectorAll<HTMLButtonElement>('button.react').forEach((button) =>
       before = all.map((b) => [b.getAttribute('aria-pressed') === 'true', b.querySelector('b')!.textContent] as const);
       const removing = button.getAttribute('aria-pressed') === 'true';
       all.forEach((b) => press(b, b === button && !removing));
+      if (!removing) celebrate(button);
       const db = await client();
       await ensureVisitor(db);
       const { error } = removing

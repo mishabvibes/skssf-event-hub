@@ -1,4 +1,5 @@
 import { ArrowUpRight, CalendarDays, FileStack, HardDrive, Heart, MapPin, Plus } from 'lucide-react';
+import ReactionIcon from '../components/ReactionIcon';
 import { formatDate } from '../lib/format';
 import { mediaUrl } from '../lib/storage';
 import { REACTIONS, type EventRow, type Post, type ReactionKind } from '../lib/types';
@@ -41,7 +42,7 @@ export default function Dashboard({ events, posts, stats, onNew }: Props) {
         <div className="card stat"><span className="icon violet"><CalendarDays size={20} /></span><b>{events.length}</b><span>Events</span><small>{events.filter((e) => e.published).length} published</small></div>
         <div className="card stat"><span className="icon orange"><FileStack size={20} /></span><b>{posts.length}</b><span>Posts</span><small>{drafts} draft{drafts === 1 ? '' : 's'}</small></div>
         <div className="card stat"><span className="icon pink"><Heart size={20} /></span><b>{reactions}</b><span>Reactions</span>
-          <small>{REACTIONS.map((r) => `${r.emoji} ${stats?.by_kind[r.kind] ?? 0}`).join('  ')}</small></div>
+          <small className="kinds">{REACTIONS.map((r) => <span key={r.kind} title={r.label}><ReactionIcon kind={r.kind} size={16} /> {stats?.by_kind[r.kind] ?? 0}</span>)}</small></div>
         <div className="card stat"><span className="icon green"><HardDrive size={20} /></span><b>{size(used)}</b><span>of 1 GB storage</span>
           <div className="meter" role="meter" aria-label="Storage used" aria-valuenow={Math.round(percent)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.max(percent, used ? 2 : 0)}%` }} /></div></div>
       </section>

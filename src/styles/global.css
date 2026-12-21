@@ -105,6 +105,19 @@ lite-youtube { border-radius: 18px; max-width: 100%; }
 .actions { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
 .react { min-width: 52px; padding-inline: .6rem; background: var(--bg); border-color: transparent; }
 .react b:empty { display: none; }
+.react:active { scale: .9; }
+.ri { flex: none; overflow: visible; }
+.ri-heart { color: #f0366b; }
+.ri-like { color: #f5a300; }
+.ri-dua { color: #12a594; }
+.ri .shape { fill: transparent; stroke: currentColor; transition: fill .2s; }
+.ri .shine { fill: none; stroke: currentColor; }
+.ri .spark { stroke-width: 1; fill: currentColor; }
+.ri.filled .shape, [aria-pressed='true'] .ri .shape { fill: currentColor; }
+.ri-heart.filled .shine, [aria-pressed='true'] .ri-heart .shine { stroke: #fff; }
+.ri-like.filled .shine, [aria-pressed='true'] .ri-like .shine { fill: #fff; stroke: #fff; }
+.burst { position: fixed; z-index: 30; pointer-events: none; opacity: 0; }
+.burst-ring { position: fixed; z-index: 29; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; }
 .react[aria-pressed='true'] { background: color-mix(in srgb, var(--theme) 22%, var(--surface)); border-color: var(--theme-text); }
 .actions .share { margin-left: auto; }
 .toast { position: fixed; inset: auto 1rem 5.5rem; margin-inline: auto; width: fit-content; max-width: calc(100% - 2rem); background: var(--dark); color: #fff; padding: .7rem 1.1rem; border-radius: 16px; z-index: 20; text-align: center; }
