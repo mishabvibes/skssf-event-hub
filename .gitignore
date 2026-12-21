@@ -12,3 +12,5 @@ supabase/.branches/
 # photos and video of real people stay on this computer
 seed-assets/*.png
 seed-assets/*.mp4
+.vercel
+.env*
